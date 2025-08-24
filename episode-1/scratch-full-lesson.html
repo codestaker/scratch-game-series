@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Make Your First Scratch Game! 🎮</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎮 Make Your First Scratch Game! 🎮</h1>
+            <p>Let's create a super fun jumping character game together!</p>
+            <p style="margin-top: 10px; font-size: 1.1em;"><strong>Perfect for beginners - we'll explain EVERYTHING!</strong></p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+        
+        <div class="game-demo">
+            <h3>🌟 What We're Making 🌟</h3>
+            <p>A character that can jump and move on platforms!</p>
+            <div class="platform-demo"></div>
+            <div class="sprite-demo">🐱</div>
+            <p style="margin-top: 10px;">Use arrow keys to move and jump!</p>
+        </div>
+        
+        <!-- Step 1 -->
+        <div class="step" data-step="1">
+            <h3><span class="step-number">1</span>Getting Started with Scratch</h3>
+            <p><strong>Let's learn about Scratch and set up our first game!</strong></p>
+            
+            <div class="concept-box">
+                <h4><span class="icon">🎯</span>What is Scratch?</h4>
+                <p>Scratch is like digital LEGO blocks for making games and animations! Instead of typing complicated code, you drag and drop colorful blocks to tell your computer what to do. It's like giving instructions to a robot friend!</p>
+            </div>
+
+            <div class="how-to-box">
+                <h4>🚀 How to Get Started:</h4>
+                <div class="step-by-step">
+                    <ol>
+                        <li><strong>Open your web browser</strong> (Chrome, Safari, Firefox, etc.)</li>
+                        <li><strong>Type:</strong> scratch.mit.edu in the address bar</li>
+                        <li><strong>Click "Create"</strong> - this opens the Scratch editor (your game-making workspace!)</li>
+                        <li><strong>Delete the cat sprite</strong> - right-click on the orange cat and select "delete" (don't worry, we'll add a new character!)</li>
+                        <li><strong>Choose a new sprite</strong> - click the cat icon with a + sign and pick any character you like!</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🎭</span>What is a Sprite?</h4>
+                <p>A sprite is any character, object, or thing in your game that can move, talk, or do actions. Think of it like an actor on a stage - each sprite is like a different actor that can perform different roles in your game story!</p>
+            </div>
+            
+            <div class="tip">
+                <strong>Pro Tip:</strong> Pick a sprite you think is cool! It's going to be your game's main character - your hero!
+            </div>
+        </div>
+        
+        <!-- Step 2 -->
+        <div class="step" data-step="2">
+            <h3><span class="step-number">2</span>Make Your Character Move Right</h3>
+            <p><strong>Let's teach your character how to move!</strong></p>
+            
+            <div class="concept-box">
+                <h4><span class="icon">🔄</span>What are Blocks?</h4>
+                <p>Blocks are like puzzle pieces that fit together to create instructions. Each block tells your sprite to do something specific, like "move 10 steps" or "play a sound". When you connect blocks, you're creating a recipe for your sprite to follow!</p>
+            </div>
+
+            <div class="how-to-box">
+                <h4>🎯 How to Add Movement Blocks:</h4>
+                <div class="step-by-step">
+                    <ol>
+                        <li><strong>Click on "Events"</strong> (yellow category) on the left side</li>
+                        <li><strong>Drag the</strong> <span class="scratch-block event-block">when flag clicked</span> <strong>block to the empty space</strong></li>
+                        <li><strong>Click on "Control"</strong> (orange category)</li>
+                        <li><strong>Drag the</strong> <span class="scratch-block control-block">forever</span> <strong>block and snap it under the flag block</strong></li>
+                        <li><strong>Click on "Control" again and drag an</strong> <span class="scratch-block control-block">if</span> <strong>block inside the forever block</strong></li>
+                        <li><strong>Click on "Sensing"</strong> (light blue) and drag <span class="scratch-block sensing-block">key right arrow pressed?</span> <strong>into the empty space in the if block</strong></li>
+                        <li><strong>Click on "Motion"</strong> (dark blue) and drag <span class="scratch-block motion-block">change x by 10</span> <strong>inside the if block</strong></li>
+                        <li><strong>Change the 10 to 5</strong> by clicking on it and typing 5</li>
+                    </ol>
+                </div>
+            </div>
+
+            <p>Your blocks should look like this:</p>
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block event-block">when flag clicked</div><br>
+                <div class="scratch-block control-block">forever</div><br>
+                <div style="margin-left: 20px;">
+                    <div class="scratch-block control-block">if</div>
+                    <div class="scratch-block sensing-block">key right arrow pressed?</div>
+                    <div class="scratch-block control-block">then</div><br>
+                    <div style="margin-left: 40px;">
+                        <div class="scratch-block motion-block">change x by 5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🔁</span>What does "Forever" mean?</h4>
+                <p>The "forever" block is like telling your sprite: "Keep doing this over and over and over, never stop!" It's like a repeating song that plays the same tune continuously. Without it, your sprite would only check for the arrow key ONCE and then stop listening!</p>
+            </div>
+            
+            <div class="tip">
+                <strong>Try it out:</strong> Click the green flag above the stage and press the right arrow key. Your character should move to the right!
+            </div>
+        </div>
+        
+        <!-- Step 3 -->
+        <div class="step" data-step="3">
+            <h3><span class="step-number">3</span>Add Left Movement</h3>
+            <p><strong>Now let's make your character go both ways!</strong></p>
+            <p>Add this right after your right arrow code (still inside the forever block):</p>
+            
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div style="margin-left: 20px;">
+                    <div class="scratch-block control-block">if</div>
+                    <div class="scratch-block sensing-block">key left arrow pressed?</div>
+                    <div class="scratch-block control-block">then</div><br>
+                    <div style="margin-left: 40px;">
+                        <div class="scratch-block motion-block">change x by -5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">➡️</span>Understanding X and Y Coordinates</h4>
+                <p><strong>X</strong> is like left and right movement - positive numbers (+5) go right, negative numbers (-5) go left.<br>
+                <strong>Y</strong> is like up and down movement - positive numbers go up, negative numbers go down.<br>
+                It's like a treasure map with directions!</p>
+            </div>
+            
+            <div class="tip">
+                <strong>Cool!</strong> Now your character can move left and right with the arrow keys! Try pressing both arrows to see your character dance back and forth!
+            </div>
+        </div>
+        
+        <!-- Step 4 -->
+        <div class="step" data-step="4">
+            <h3><span class="step-number">4</span>Understanding Variables - Your Sprite's Memory!</h3>
+            <p><strong>Before we add jumping, let's learn about Variables!</strong></p>
+            
+            <div class="concept-box">
+                <h4><span class="icon">🧠</span>What is a Variable?</h4>
+                <p>A variable is like giving your sprite a <strong>memory box</strong> where it can remember important information! Just like you remember your age, your favorite color, or how many cookies you ate - variables help your sprite remember things like "how fast am I falling?" or "how many points do I have?"</p>
+            </div>
+
+            <div class="how-to-box">
+                <h4>🎯 How to Create Your First Variable:</h4>
+                <div class="step-by-step">
+                    <ol>
+                        <li><strong>Click on "Variables"</strong> (orange category) on the left side</li>
+                        <li><strong>Click "Make a Variable"</strong> button</li>
+                        <li><strong>Type "y-velocity"</strong> as the name (this will remember how fast we're falling or jumping!)</li>
+                        <li><strong>Click "OK"</strong></li>
+                        <li><strong>You'll see a new block appear:</strong> <span class="scratch-block variable-block">y-velocity</span></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">⚡</span>What is Y-Velocity?</h4>
+                <p><strong>Velocity</strong> means "speed and direction". Y-velocity is like remembering "Am I jumping up fast, falling down fast, or not moving up/down at all?" <br>
+                • Positive numbers = going UP (jumping!)<br>
+                • Negative numbers = going DOWN (falling!)<br>
+                • Zero = not moving up or down</p>
+            </div>
+
+            <p><strong>Now let's add jumping power!</strong></p>
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block control-block">if</div>
+                <div class="scratch-block sensing-block">key up arrow pressed?</div>
+                <div class="scratch-block control-block">then</div><br>
+                <div style="margin-left: 40px;">
+                    <div class="scratch-block variable-block">set y-velocity to 15</div>
+                </div>
+            </div>
+            
+            <p>And add this for gravity (still inside the forever loop):</p>
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block variable-block">change y-velocity by -1</div><br>
+                <div class="scratch-block motion-block">change y by y-velocity</div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🌍</span>Understanding Gravity</h4>
+                <p>Gravity is the force that pulls everything down to Earth! In our game, we copy real gravity by constantly reducing the y-velocity by -1. This makes your sprite slow down when jumping up, stop at the highest point, then fall back down - just like a real jump!</p>
+            </div>
+            
+            <div class="tip">
+                <strong>What's happening:</strong> When you press UP, y-velocity becomes 15 (jump up fast!). Then gravity constantly reduces it: 15, 14, 13, 12... until it becomes negative and you fall down!
+            </div>
+        </div>
+        
+        <!-- Step 5 -->
+        <div class="step" data-step="5">
+            <h3><span class="step-number">5</span>Create a Platform to Land On</h3>
+            <p><strong>Your character needs something to land on!</strong></p>
+
+            <div class="how-to-box">
+                <h4>🏗️ How to Create a Platform:</h4>
+                <div class="step-by-step">
+                    <ol>
+                        <li><strong>Click "Choose a Sprite"</strong> (the cat icon with + sign)</li>
+                        <li><strong>Click "Paint"</strong> to draw your own platform</li>
+                        <li><strong>Select the Rectangle tool</strong> and choose a color (purple is nice!)</li>
+                        <li><strong>Draw a long, flat rectangle</strong> - this is your platform!</li>
+                        <li><strong>Click outside the paint editor</strong> to return to the main workspace</li>
+                        <li><strong>Drag your platform</strong> to the bottom of the screen</li>
+                        <li><strong>In the sprite info,</strong> change the sprite's name from "Sprite1" to "Platform"</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🏷️</span>Why Name Your Sprites?</h4>
+                <p>Naming your sprites is like putting name tags on your friends at a party! When you have lots of sprites, good names help you remember "Which one was the platform? Which one was the enemy?" It makes your game much easier to build!</p>
+            </div>
+            
+            <div class="tip">
+                <strong>Make it big:</strong> Your platform should be wide enough for your character to land on and walk around! Think of it like a diving board at a swimming pool.
+            </div>
+        </div>
+        
+        <!-- Step 6 -->
+        <div class="step" data-step="6">
+            <h3><span class="step-number">6</span>Stop Falling Through the Platform!</h3>
+            <p><strong>Let's make your character actually LAND on the platform!</strong></p>
+            
+            <div class="concept-box">
+                <h4><span class="icon">👥</span>Sprites Talking to Each Other</h4>
+                <p>Sprites can "see" and "touch" each other! The "touching" block is like asking "Am I bumping into something?" Your character sprite can ask "Am I touching the Platform?" and if the answer is YES, it can stop falling!</p>
+            </div>
+
+            <p>Go back to your <strong>character sprite</strong> (click on your character, not the platform) and add this code inside the forever loop:</p>
+            
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block control-block">if</div>
+                <div class="scratch-block sensing-block">touching Platform?</div>
+                <div class="scratch-block control-block">then</div><br>
+                <div style="margin-left: 40px;">
+                    <div class="scratch-block variable-block">set y-velocity to 0</div><br>
+                    <div class="scratch-block motion-block">change y by 2</div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🛑</span>What This Code Does</h4>
+                <p><strong>"set y-velocity to 0"</strong> = Stop falling! No more up or down movement.<br>
+                <strong>"change y by 2"</strong> = Move up just a tiny bit so you're standing ON the platform instead of slightly inside it. It's like stepping up onto a curb!</p>
+            </div>
+            
+            <div class="tip">
+                <strong>Success!</strong> Now your character will land on the platform instead of falling through it like a ghost! Try jumping and landing - it should feel like a real platformer game!
+            </div>
+        </div>
+        
+        <!-- Step 7 -->
+        <div class="step" data-step="7">
+            <h3><span class="step-number">7</span>Test Your Amazing Game!</h3>
+            <p><strong>Time to play your creation!</strong></p>
+            
+            <div class="how-to-box">
+                <h4>🎮 How to Test Your Game:</h4>
+                <div class="step-by-step">
+                    <ol>
+                        <li><strong>Click the green flag</strong> above the game stage to start</li>
+                        <li><strong>Press left and right arrows</strong> to move your character</li>
+                        <li><strong>Press up arrow</strong> to jump high into the air</li>
+                        <li><strong>Watch your character land</strong> on the platform with realistic physics!</li>
+                        <li><strong>Try different combinations</strong> - jump while moving, or move after landing</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="success">
+                🎉 AWESOME JOB! 🎉<br>
+                You just made your first Scratch platformer game with real physics!<br>
+                <strong>You're officially a game developer!</strong>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🏆</span>What You've Already Mastered</h4>
+                <p>• <strong>Sprites</strong> - Your game characters<br>
+                • <strong>Events</strong> - Starting your game with the flag<br>
+                • <strong>Controls</strong> - Keyboard input for movement<br>
+                • <strong>Variables</strong> - Memory for your sprites<br>
+                • <strong>Physics</strong> - Gravity and jumping<br>
+                • <strong>Collision</strong> - Sprites touching each other</p>
+            </div>
+        </div>
+        
+        <!-- Step 8 -->
+        <div class="step" data-step="8">
+            <h3><span class="step-number">8</span>Add Collectible Stars!</h3>
+            <p><strong>Every good game needs something to collect!</strong></p>
+            
+            <div class="concept-box">
+                <h4><span class="icon">⭐</span>What are Collectibles?</h4>
+                <p>Collectibles are special items in games that players try to gather, like coins in Mario games or rings in Sonic! They make games more fun by giving players goals and rewards. Stars are perfect because everyone loves collecting shiny things!</p>
+            </div>
+
+            <div class="how-to-box">
+                <h4>⭐ How to Add a Star:</h4>
+                <div class="step-by-step">
+                    <ol>
+                        <li><strong>Click "Choose a Sprite"</strong></li>
+                        <li><strong>Find and select a star sprite</strong> (or any sparkly object you like!)</li>
+                        <li><strong>Drag it somewhere</strong> on your game stage</li>
+                        <li><strong>Make sure your star sprite is selected</strong> (click on it)</li>
+                        <li><strong>Add this magical code to your star:</strong></li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block event-block">when flag clicked</div><br>
+                <div class="scratch-block control-block">forever</div><br>
+                <div style="margin-left: 20px;">
+                    <div class="scratch-block control-block">if</div>
+                    <div class="scratch-block sensing-block">touching [YOUR CHARACTER NAME]?</div>
+                    <div class="scratch-block control-block">then</div><br>
+                    <div style="margin-left: 40px;">
+                        <div class="scratch-block motion-block">hide</div><br>
+                        <div class="scratch-block motion-block">play sound Pop</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🔍</span>Understanding "Hide"</h4>
+                <p>The "hide" block makes a sprite invisible and untouchable - like it disappeared! It's perfect for collectibles because once you collect something, it should vanish. The star waits invisible until you restart the game (which shows it again automatically).</p>
+            </div>
+            
+            <div class="tip">
+                <strong>Amazing!</strong> Now when your character touches the star, it disappears with a satisfying "Pop!" sound! It feels like real treasure hunting!
+            </div>
+        </div>
+
+        <!-- Step 9 -->
+        <div class="step" data-step="9">
+            <h3><span class="step-number">9</span>Keep Score - Count Your Stars!</h3>
+            <p><strong>Let's count how many stars you collect!</strong></p>
+            
+            <div class="concept-box">
+                <h4><span class="icon">🎯</span>What is a Score?</h4>
+                <p>A score is like keeping track of points in a basketball game! It shows how well you're doing and makes games more exciting. We'll use another variable (memory box) to remember "How many stars have I collected?" The computer will count for us automatically!</p>
+            </div>
+
+            <div class="how-to-box">
+                <h4>🏆 How to Create a Score Variable:</h4>
+                <div class="step-by-step">
+                    <ol>
+                        <li><strong>Click "Variables"</strong> on the left side</li>
+                        <li><strong>Click "Make a Variable"</strong></li>
+                        <li><strong>Type "Score"</strong> as the name</li>
+                        <li><strong>Click "OK"</strong></li>
+                        <li><strong>You'll see a Score counter</strong> appear on your game stage!</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <p>Now update your star sprite code. Replace the <span class="scratch-block motion-block">hide</span> block with this combo:</p>
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div style="margin-left: 40px;">
+                    <div class="scratch-block variable-block">change Score by 1</div><br>
+                    <div class="scratch-block motion-block">hide</div><br>
+                    <div class="scratch-block motion-block">play sound Pop</div>
+                </div>
+            </div>
+
+            <p>Also add this to your main character sprite (at the very beginning, after "when flag clicked"):</p>
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block event-block">when flag clicked</div><br>
+                <div class="scratch-block variable-block">set Score to 0</div><br>
+                <div class="scratch-block control-block">forever</div><br>
+                <div style="color: #666; font-style: italic;">...rest of your movement code...</div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🔄</span>Why Reset Score to 0?</h4>
+                <p>When you restart a game, you want to start fresh! Setting Score to 0 at the beginning ensures that every time you click the green flag, your score starts at zero instead of keeping the old score from your last game. It's like resetting a stopwatch!</p>
+            </div>
+            
+            <div class="tip">
+                <strong>Awesome!</strong> Now you can see your score go up every time you collect a star! Watch that number climb as you become a star-collecting champion!
+            </div>
+        </div>
+
+        <!-- Step 10 -->
+        <div class="step" data-step="10">
+            <h3><span class="step-number">10</span>Add More Stars for More Fun!</h3>
+            <p><strong>One star is fun, but more stars make it an adventure!</strong></p>
+            
+            <div class="concept-box">
+                <h4><span class="icon">📋</span>What is Duplicating?</h4>
+                <p>Duplicating is like using a magical copy machine! Instead of creating each star from scratch (which would take forever!), you can copy your existing star - including ALL its code! It's like having a clone that does exactly the same job.</p>
+            </div>
+
+            <div class="how-to-box">
+                <h4>⭐ How to Duplicate Your Stars:</h4>
+                <div class="step-by-step">
+                    <ol>
+                        <li><strong>Right-click on your star sprite</strong> (in the sprite area, not on the game stage)</li>
+                        <li><strong>Select "duplicate"</strong> from the menu</li>
+                        <li><strong>A new star appears!</strong> Drag it to a different spot on the stage</li>
+                        <li><strong>Repeat this process</strong> to create 4-5 stars total</li>
+                        <li><strong>Place some stars up high</strong> so you have to jump to reach them!</li>
+                        <li><strong>Scatter them around</strong> - make it a treasure hunt!</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🎮</span>Game Design Tip: Strategic Placement</h4>
+                <p>Great game designers think about WHERE to put collectibles! Put some stars:
+                <br>• Easy to reach (for confidence)
+                <br>• High up (requires skill to jump and get)  
+                <br>• Near the edges (more challenging)
+                <br>• In different areas (encourages exploration)</p>
+            </div>
+            
+            <div class="tip">
+                <strong>Pro Tip:</strong> Place stars near the edges of platforms to make collecting them more challenging and exciting! Make players work for their rewards!
+            </div>
+        </div>
+
+        <!-- Step 11 -->
+        <div class="step" data-step="11">
+            <h3><span class="step-number">11</span>Add Danger - Spiky Enemies!</h3>
+            <p><strong>Let's make the game more exciting with some dangerous obstacles to avoid!</strong></p>
+            
+            <div class="concept-box">
+                <h4><span class="icon">⚔️</span>Why Add Enemies?</h4>
+                <p>Games without challenges are like puzzles with only one piece - too easy and boring! Enemies and obstacles make games exciting because they create <strong>risk and reward</strong>. Now collecting stars requires skill, timing, and bravery!</p>
+            </div>
+
+            <div class="how-to-box">
+                <h4>🦀 How to Create a Dangerous Enemy:</h4>
+                <div class="step-by-step">
+                    <ol>
+                        <li><strong>Choose a new sprite</strong> that looks dangerous (spikes, crab, dragon, etc.)</li>
+                        <li><strong>Make it smaller if needed</strong> by dragging the size slider</li>
+                        <li><strong>Place it on one of your platforms</strong></li>
+                        <li><strong>Name it "Enemy" or "Spikes"</strong> for easy identification</li>
+                        <li><strong>Add this code to make it dangerous:</strong></li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block event-block">when flag clicked</div><br>
+                <div class="scratch-block control-block">forever</div><br>
+                <div style="margin-left: 20px;">
+                    <div class="scratch-block control-block">if</div>
+                    <div class="scratch-block sensing-block">touching [YOUR CHARACTER NAME]?</div>
+                    <div class="scratch-block control-block">then</div><br>
+                    <div style="margin-left: 40px;">
+                        <div class="scratch-block motion-block">play sound Meow</div><br>
+                        <div class="scratch-block motion-block">go to x: -200 y: -100</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">📍</span>Understanding Coordinates</h4>
+                <p>Those numbers (x: -200 y: -100) are like GPS coordinates for your sprite! They tell your character exactly where to go when something bad happens. Think of it as the "respawn point" - where you restart after getting hurt. You can change these numbers to move your starting position!</p>
+            </div>
+            
+            <div class="tip">
+                <strong>Oh no!</strong> Now if you touch the spikes, you get sent back to the starting position! This adds real stakes to your adventure - be careful where you jump!
+            </div>
+        </div>
+
+        <!-- Step 12 -->
+        <div class="step" data-step="12">
+            <h3><span class="step-number">12</span>Add Lives System - Three Chances to Win!</h3>
+            <p><strong>Let's give the player multiple chances instead of instant restart!</strong></p>
+            
+            <div class="concept-box">
+                <h4><span class="icon">❤️</span>What are Lives in Games?</h4>
+                <p>Lives are like having multiple chances to succeed! Think of it like a spelling test where you get 3 tries to spell each word correctly. It makes games fairer and less frustrating - one mistake doesn't ruin everything!</p>
+            </div>
+
+            <div class="how-to-box">
+                <h4>❤️ How to Create a Lives System:</h4>
+                <div class="step-by-step">
+                    <ol>
+                        <li><strong>Go to Variables</strong> and click "Make a Variable"</li>
+                        <li><strong>Name it "Lives"</strong> and click OK</li>
+                        <li><strong>Add this to your main character</strong> (right after "when flag clicked"):</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block event-block">when flag clicked</div><br>
+                <div class="scratch-block variable-block">set Lives to 3</div><br>
+                <div class="scratch-block variable-block">set Score to 0</div><br>
+                <div class="scratch-block control-block">forever</div><br>
+                <div style="color: #666; font-style: italic;">...rest of your movement code...</div>
+            </div>
+            
+            <p>Now update your enemy/spikes sprite code to use the lives system:</p>
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div style="margin-left: 40px;">
+                    <div class="scratch-block variable-block">change Lives by -1</div><br>
+                    <div class="scratch-block motion-block">play sound Meow</div><br>
+                    <div class="scratch-block control-block">if</div>
+                    <div class="scratch-block sensing-block">Lives > 0</div>
+                    <div class="scratch-block control-block">then</div><br>
+                    <div style="margin-left: 40px;">
+                        <div class="scratch-block motion-block">go to x: -200 y: -100</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🤖</span>Understanding Logic: "If Lives > 0"</h4>
+                <p>This is like asking "Do I still have chances left?" The computer checks: if Lives is 3, 2, or 1 (greater than 0), then restart the player. But if Lives reaches 0, something different will happen... (we'll add that next!)</p>
+            </div>
+            
+            <div class="tip">
+                <strong>Challenge mode activated!</strong> Now you lose a life each time you hit spikes, but you get 3 chances total. Watch that lives counter - when it hits zero, something special will happen!
+            </div>
+        </div>
+
+        <!-- Step 13 -->
+        <div class="step" data-step="13">
+            <h3><span class="step-number">13</span>Game Over and Victory Screens!</h3>
+            <p><strong>Every great game needs dramatic endings!</strong></p>
+            
+            <div class="concept-box">
+                <h4><span class="icon">🎭</span>What Makes Games Feel Complete?</h4>
+                <p>Games feel professional when they have clear endings! Players need to know "Did I win? Did I lose? What should I do next?" Good feedback makes players want to try again or feel proud of their victory!</p>
+            </div>
+
+            <p>Add this to your enemy sprite (right after the lives check):</p>
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block control-block">else</div><br>
+                <div style="margin-left: 40px;">
+                    <div class="scratch-block motion-block">say "GAME OVER! Click the green flag to try again!" for 4 seconds</div><br>
+                    <div class="scratch-block control-block">stop all</div>
+                </div>
+            </div>
+            
+            <p>Now let's add a WIN condition! First, create a new variable called "Total Stars":</p>
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block variable-block">set Total Stars to 5</div>
+            </div>
+            
+            <p>Add this to your main character sprite (inside the forever loop):</p>
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block control-block">if</div>
+                <div class="scratch-block sensing-block">Score = Total Stars</div>
+                <div class="scratch-block control-block">then</div><br>
+                <div style="margin-left: 40px;">
+                    <div class="scratch-block motion-block">say "🏆 YOU WIN! You collected all the stars! 🏆" for 5 seconds</div><br>
+                    <div class="scratch-block control-block">stop all</div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🛑</span>What Does "Stop All" Do?</h4>
+                <p>"Stop all" is like pressing a master pause button that freezes everything in your game! All sprites stop moving, all forever loops stop running, all music stops. It's perfect for game over moments because it gives players time to read the message and decide what to do next.</p>
+            </div>
+            
+            <div class="tip">
+                <strong>Epic!</strong> Now your game has win and lose conditions - it's a complete, professional game! Players know exactly when they've succeeded or failed!
+            </div>
+        </div>
+
+        <!-- Step 14 -->
+        <div class="step" data-step="14">
+            <h3><span class="step-number">14</span>Moving Platforms - Advanced Challenge!</h3>
+            <p><strong>Let's add platforms that move back and forth automatically!</strong></p>
+            
+            <div class="concept-box">
+                <h4><span class="icon">🔄</span>What Are Moving Platforms?</h4>
+                <p>Moving platforms are like elevators or escalators in games! They add challenge because players must time their jumps perfectly. It's like jumping onto a moving train - you need skill and timing!</p>
+            </div>
+
+            <div class="how-to-box">
+                <h4>🚀 How to Create a Moving Platform:</h4>
+                <div class="step-by-step">
+                    <ol>
+                        <li><strong>Right-click on your existing platform sprite</strong> and select "duplicate"</li>
+                        <li><strong>Drag the new platform</strong> to a different area of your stage</li>
+                        <li><strong>Make sure the new platform is selected</strong></li>
+                        <li><strong>Delete all its code</strong> (we're giving it new behavior!)</li>
+                        <li><strong>Add this moving code:</strong></li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block event-block">when flag clicked</div><br>
+                <div class="scratch-block variable-block">set speed to 3</div><br>
+                <div class="scratch-block control-block">forever</div><br>
+                <div style="margin-left: 20px;">
+                    <div class="scratch-block motion-block">move speed steps</div><br>
+                    <div class="scratch-block control-block">if</div>
+                    <div class="scratch-block sensing-block">x position > 200</div>
+                    <div class="scratch-block control-block">or</div>
+                    <div class="scratch-block sensing-block">x position < -200</div>
+                    <div class="scratch-block control-block">then</div><br>
+                    <div style="margin-left: 40px;">
+                        <div class="scratch-block variable-block">set speed to speed * -1</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🔄</span>Understanding Direction Reversal</h4>
+                <p><strong>"speed * -1"</strong> is a programming trick to reverse direction! If speed is 3, then 3 × -1 = -3 (go left). If speed is -3, then -3 × -1 = 3 (go right). It's like a magical switch that flips the direction!</p>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🎯</span>Understanding OR Logic</h4>
+                <p>The "OR" block means "if THIS happens OR THAT happens, then do something." Here it means: "If the platform goes too far right (x > 200) OR too far left (x < -200), then change direction." It's like having two different alarms that both do the same thing!</p>
+            </div>
+            
+            <div class="tip">
+                <strong>Woah!</strong> Now you have to time your jumps perfectly to land on the moving platform! This adds a whole new level of skill to your game!
+            </div>
+        </div>
+
+        <!-- Step 15 -->
+        <div class="step" data-step="15">
+            <h3><span class="step-number">15</span>Power-Up Magic - Super Jump Boost!</h3>
+            <p><strong>Let's add a special power-up that gives you amazing abilities!</strong></p>
+            
+            <div class="concept-box">
+                <h4><span class="icon">⚡</span>What Are Power-Ups?</h4>
+                <p>Power-ups are special items that give your character temporary super abilities! Like eating spinach to become stronger, or finding magic boots that help you jump higher. They make games more exciting and strategic!</p>
+            </div>
+
+            <div class="how-to-box">
+                <h4>⚡ How to Create a Power-Up:</h4>
+                <div class="step-by-step">
+                    <ol>
+                        <li><strong>Choose a new sprite</strong> that looks magical (lightning bolt, gem, potion, etc.)</li>
+                        <li><strong>Place it somewhere challenging to reach</strong> (high platform, tricky spot)</li>
+                        <li><strong>Name it "PowerUp"</strong> for easy identification</li>
+                        <li><strong>Add this magical spinning code:</strong></li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block event-block">when flag clicked</div><br>
+                <div class="scratch-block control-block">forever</div><br>
+                <div style="margin-left: 20px;">
+                    <div class="scratch-block motion-block">turn 5 degrees</div><br>
+                    <div class="scratch-block control-block">if</div>
+                    <div class="scratch-block sensing-block">touching [YOUR CHARACTER]?</div>
+                    <div class="scratch-block control-block">then</div><br>
+                    <div style="margin-left: 40px;">
+                        <div class="scratch-block motion-block">broadcast Super Jump Message</div><br>
+                        <div class="scratch-block motion-block">hide</div><br>
+                        <div class="scratch-block motion-block">wait 10 seconds</div><br>
+                        <div class="scratch-block motion-block">show</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">📡</span>What is Broadcasting?</h4>
+                <p>Broadcasting is like sending a text message to all your sprites at once! When the power-up says "broadcast Super Jump Message," it's shouting to every sprite in your game: "Hey everyone! The player just got a power-up!" Any sprite listening for that message can then react.</p>
+            </div>
+
+            <div class="how-to-box">
+                <h4>📡 How to Create a Broadcast Message:</h4>
+                <div class="step-by-step">
+                    <ol>
+                        <li><strong>Click on "Events"</strong> category</li>
+                        <li><strong>Find the "broadcast" block</strong></li>
+                        <li><strong>Click the dropdown arrow</strong> and select "New message"</li>
+                        <li><strong>Type "Super Jump Message"</strong> (or any name you like)</li>
+                        <li><strong>Click OK</strong></li>
+                    </ol>
+                </div>
+            </div>
+            
+            <p>Now add this to your main character sprite to receive the message:</p>
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block event-block">when I receive Super Jump Message</div><br>
+                <div class="scratch-block motion-block">say "SUPER JUMP ACTIVATED!" for 2 seconds</div><br>
+                <div class="scratch-block control-block">repeat 5</div><br>
+                <div style="margin-left: 20px;">
+                    <div class="scratch-block control-block">if</div>
+                    <div class="scratch-block sensing-block">key up arrow pressed?</div>
+                    <div class="scratch-block control-block">then</div><br>
+                    <div style="margin-left: 40px;">
+                        <div class="scratch-block variable-block">set y-velocity to 25</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🔁</span>Understanding "Repeat"</h4>
+                <p>The "repeat 5" block means "do this 5 times, then stop." So you get 5 super-powered jumps instead of just one! It's like having 5 magic jumps that are extra powerful, then your character returns to normal jumping.</p>
+            </div>
+            
+            <div class="tip">
+                <strong>SUPER COOL!</strong> Now you can collect power-ups for temporary super-high jumps! The power-up respawns after 10 seconds, so you can get it again and again!
+            </div>
+        </div>
+
+        <!-- Step 16 -->
+        <div class="step" data-step="16">
+            <h3><span class="step-number">16</span>Secret Invisible Platforms!</h3>
+            <p><strong>Let's add mystery with hidden platforms that only appear when you touch them!</strong></p>
+            
+            <div class="concept-box">
+                <h4><span class="icon">👻</span>What Are Ghost Effects?</h4>
+                <p>The "ghost effect" makes sprites see-through, like real ghosts! At 100% ghost effect, sprites are completely invisible but still solid - you can still land on them! It's perfect for creating secret, hidden platforms that surprise players!</p>
+            </div>
+
+            <div class="how-to-box">
+                <h4>👻 How to Create Secret Platforms:</h4>
+                <div class="step-by-step">
+                    <ol>
+                        <li><strong>Create a new platform sprite</strong> (paint a rectangle or duplicate an existing platform)</li>
+                        <li><strong>Make it a different color</strong> (like green or blue) so you can tell it apart</li>
+                        <li><strong>Place it somewhere interesting</strong> (maybe floating in mid-air!)</li>
+                        <li><strong>Add this sneaky invisible code:</strong></li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block event-block">when flag clicked</div><br>
+                <div class="scratch-block motion-block">set ghost effect to 100</div><br>
+                <div class="scratch-block control-block">forever</div><br>
+                <div style="margin-left: 20px;">
+                    <div class="scratch-block control-block">if</div>
+                    <div class="scratch-block sensing-block">touching [YOUR CHARACTER]?</div>
+                    <div class="scratch-block control-block">then</div><br>
+                    <div style="margin-left: 40px;">
+                        <div class="scratch-block motion-block">set ghost effect to 30</div><br>
+                        <div class="scratch-block motion-block">wait 0.8 seconds</div><br>
+                        <div class="scratch-block motion-block">set ghost effect to 100</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🎭</span>Understanding Ghost Effect Numbers</h4>
+                <p><strong>Ghost effect 0</strong> = Completely solid and visible<br>
+                <strong>Ghost effect 50</strong> = Half see-through<br>
+                <strong>Ghost effect 100</strong> = Completely invisible<br>
+                When you touch the platform, it becomes visible (30% ghost) for 0.8 seconds, then disappears again!</p>
+            </div>
+            
+            <div class="tip">
+                <strong>So sneaky!</strong> Now players have to explore and jump around to discover secret platforms! They'll briefly flash visible when touched, then vanish again!
+            </div>
+        </div>
+
+        <!-- Step 17 -->
+        <div class="step" data-step="17">
+            <h3><span class="step-number">17</span>Health Potion Pick-ups!</h3>
+            <p><strong>Let's add health potions that give you extra lives when you're in trouble!</strong></p>
+            
+            <div class="concept-box">
+                <h4><span class="icon">🧪</span>What Are Health Items?</h4>
+                <p>Health items are like finding a first-aid kit in real life! They help you recover when things go wrong. In games, they often restore lives, health points, or give you extra chances. They're usually rare and valuable!</p>
+            </div>
+
+            <div class="how-to-box">
+                <h4>💖 How to Create Health Potions:</h4>
+                <div class="step-by-step">
+                    <ol>
+                        <li><strong>Choose a sprite that looks like health</strong> (heart, potion, medical cross, etc.)</li>
+                        <li><strong>Make it red or pink</strong> using the color slider</li>
+                        <li><strong>Place it somewhere special</strong> (maybe on a high platform)</li>
+                        <li><strong>Add this life-giving code:</strong></li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block event-block">when flag clicked</div><br>
+                <div class="scratch-block control-block">forever</div><br>
+                <div style="margin-left: 20px;">
+                    <div class="scratch-block motion-block">change y by 3</div><br>
+                    <div class="scratch-block motion-block">wait 0.1 seconds</div><br>
+                    <div class="scratch-block motion-block">change y by -3</div><br>
+                    <div class="scratch-block motion-block">wait 0.1 seconds</div><br>
+                    <div class="scratch-block control-block">if</div>
+                    <div class="scratch-block sensing-block">touching [YOUR CHARACTER]?</div>
+                    <div class="scratch-block control-block">then</div><br>
+                    <div style="margin-left: 40px;">
+                        <div class="scratch-block variable-block">change Lives by 1</div><br>
+                        <div class="scratch-block motion-block">say "+1 LIFE! ❤️" for 1.5 seconds</div><br>
+                        <div class="scratch-block motion-block">play sound Pop</div><br>
+                        <div class="scratch-block motion-block">hide</div><br>
+                        <div class="scratch-block motion-block">wait 20 seconds</div><br>
+                        <div class="scratch-block motion-block">show</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">📈</span>Creating Floating Animation</h4>
+                <p>The floating effect comes from constantly moving up (+3) then down (-3) with tiny waits in between. This creates a gentle bobbing motion that makes the potion look magical and alive! It's like it's floating on invisible water!</p>
+            </div>
+            
+            <div class="tip">
+                <strong>Life saver!</strong> The potion floats up and down magically, and gives you an extra life when collected! It respawns after 20 seconds, but make sure you survive long enough to get it!
+            </div>
+        </div>
+
+        <!-- Step 18 -->
+        <div class="step" data-step="18">
+            <h3><span class="step-number">18</span>Teleporter Portals!</h3>
+            <p><strong>Create magical portals that instantly transport you across the level!</strong></p>
+            
+            <div class="concept-box">
+                <h4><span class="icon">🌀</span>What Are Teleporters?</h4>
+                <p>Teleporters are like magical doorways that instantly transport you from one place to another! Think of them like the warp pipes in Mario games, or magical doorways in fantasy movies. They add strategy because players can take shortcuts or escape danger!</p>
+            </div>
+
+            <div class="how-to-box">
+                <h4>🌀 How to Create Portal Magic:</h4>
+                <div class="step-by-step">
+                    <ol>
+                        <li><strong>Choose two similar sprites</strong> (colorful circles, swirls, or portal-looking objects)</li>
+                        <li><strong>Place them far apart</strong> on your level</li>
+                        <li><strong>Name the first one "Portal1"</strong> and the second "Portal2"</li>
+                        <li><strong>Add this magical code to Portal1:</strong></li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block event-block">when flag clicked</div><br>
+                <div class="scratch-block control-block">forever</div><br>
+                <div style="margin-left: 20px;">
+                    <div class="scratch-block motion-block">turn 8 degrees</div><br>
+                    <div class="scratch-block motion-block">change color effect by 5</div><br>
+                    <div class="scratch-block control-block">if</div>
+                    <div class="scratch-block sensing-block">touching [YOUR CHARACTER]?</div>
+                    <div class="scratch-block control-block">then</div><br>
+                    <div style="margin-left: 40px;">
+                        <div class="scratch-block motion-block">broadcast Teleport to Portal 2</div><br>
+                        <div class="scratch-block motion-block">wait 1 seconds</div>
+                    </div>
+                </div>
+            </div>
+            
+            <p>Add this code to Portal2:</p>
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block event-block">when flag clicked</div><br>
+                <div class="scratch-block control-block">forever</div><br>
+                <div style="margin-left: 20px;">
+                    <div class="scratch-block motion-block">turn -8 degrees</div><br>
+                    <div class="scratch-block motion-block">change color effect by -3</div>
+                </div>
+            </div>
+            
+            <p>Add this teleport receiver to your PLAYER sprite:</p>
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block event-block">when I receive Teleport to Portal 2</div><br>
+                <div class="scratch-block motion-block">play sound Zap</div><br>
+                <div class="scratch-block motion-block">go to Portal2</div><br>
+                <div class="scratch-block motion-block">change x by 50</div><br>
+                <div class="scratch-block variable-block">set y-velocity to 0</div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">📡</span>How Portal Communication Works</h4>
+                <p>Portal1 broadcasts "Teleport to Portal 2" message → Your character receives this message → Character moves to Portal2's location → The "change x by 50" moves you slightly away so you don't immediately teleport back!</p>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🎨</span>Portal Visual Effects</h4>
+                <p>Both portals spin (turn degrees) and cycle through colors (change color effect) to look magical and alive! Portal1 spins one way, Portal2 spins the opposite way - this makes them feel connected but different!</p>
+            </div>
+            
+            <div class="tip">
+                <strong>Portal power!</strong> Now you can instantly travel across your level! Try making Portal2 teleport back to Portal1 for two-way travel!
+            </div>
+        </div>
+
+        <!-- Step 19 -->
+        <div class="step" data-step="19">
+            <h3><span class="step-number">19</span>Weather System - Magical Falling Snow!</h3>
+            <p><strong>Let's add beautiful falling snow to create atmosphere and make your game feel alive!</strong></p>
+            
+            <div class="concept-box">
+                <h4><span class="icon">🌨️</span>What Are Background Effects?</h4>
+                <p>Background effects don't change gameplay - they just make your game world feel more real and magical! Like music in a movie, they create mood and atmosphere. Snow makes levels feel cold and mystical, rain makes them feel dramatic!</p>
+            </div>
+
+            <div class="how-to-box">
+                <h4>❄️ How to Create Snowflakes:</h4>
+                <div class="step-by-step">
+                    <ol>
+                        <li><strong>Create a tiny white circle sprite</strong> for snowflakes</li>
+                        <li><strong>Make it very small</strong> (size 15-25) using the size slider</li>
+                        <li><strong>Name it "Snowflake"</strong></li>
+                        <li><strong>Add this enchanting snow code:</strong></li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block event-block">when flag clicked</div><br>
+                <div class="scratch-block control-block">forever</div><br>
+                <div style="margin-left: 20px;">
+                    <div class="scratch-block motion-block">go to x: pick random -240 to 240 y: 180</div><br>
+                    <div class="scratch-block motion-block">show</div><br>
+                    <div class="scratch-block control-block">repeat until</div>
+                    <div class="scratch-block sensing-block">y position < -180</div><br>
+                    <div style="margin-left: 40px;">
+                        <div class="scratch-block motion-block">change y by -3</div><br>
+                        <div class="scratch-block motion-block">change x by pick random -1 to 1</div><br>
+                        <div class="scratch-block motion-block">turn 3 degrees</div><br>
+                        <div class="scratch-block motion-block">wait 0.05 seconds</div>
+                    </div>
+                    <div class="scratch-block motion-block">hide</div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🎲</span>Understanding Random Numbers</h4>
+                <p><strong>"pick random -240 to 240"</strong> makes each snowflake start at a different random position across the top of the screen. <strong>"pick random -1 to 1"</strong> makes snowflakes drift slightly left or right as they fall, just like real snow blowing in the wind!</p>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🔄</span>Understanding "Repeat Until"</h4>
+                <p>"Repeat until y position < -180" means "keep falling until you reach the bottom of the screen." Once a snowflake falls off the bottom, it stops repeating and hides, then starts over at the top. It's like an endless snow machine!</p>
+            </div>
+
+            <p><strong>Make 4-5 copies of this snowflake for a realistic blizzard effect!</strong></p>
+            
+            <div class="tip">
+                <strong>Winter wonderland!</strong> Your game now has beautiful falling snow that doesn't affect gameplay but looks absolutely magical! Each snowflake falls at its own pace and direction!
+            </div>
+        </div>
+
+        <!-- Step 20 -->
+        <div class="step" data-step="20">
+            <h3><span class="step-number">20</span>Intelligent Boss Enemy!</h3>
+            <p><strong>Time for an epic final boss that actually chases you around the screen!</strong></p>
+            
+            <div class="concept-box">
+                <h4><span class="icon">🤖</span>What is Artificial Intelligence (AI)?</h4>
+                <p>AI in games means making computer characters that seem smart and make their own decisions! Instead of just moving in patterns, this boss will actually THINK about where you are and chase you. It's like giving the computer a brain!</p>
+            </div>
+
+            <div class="how-to-box">
+                <h4>👹 How to Create a Smart Boss:</h4>
+                <div class="step-by-step">
+                    <ol>
+                        <li><strong>Choose a scary-looking sprite</strong> (dragon, monster, big red ball, etc.)</li>
+                        <li><strong>Make it bigger than your player</strong> (size 150-200)</li>
+                        <li><strong>Place it somewhere on the stage</strong></li>
+                        <li><strong>Name it "Boss" for easy identification</strong></li>
+                        <li><strong>Add this intelligent enemy code:</strong></li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block event-block">when flag clicked</div><br>
+                <div class="scratch-block motion-block">go to x: 200 y: 50</div><br>
+                <div class="scratch-block variable-block">set Boss Speed to 2</div><br>
+                <div class="scratch-block control-block">forever</div><br>
+                <div style="margin-left: 20px;">
+                    <div class="scratch-block control-block">if</div>
+                    <div class="scratch-block sensing-block">[YOUR CHARACTER] x position > x position</div>
+                    <div class="scratch-block control-block">then</div><br>
+                    <div style="margin-left: 40px;">
+                        <div class="scratch-block motion-block">change x by Boss Speed</div>
+                    </div>
+                    <div class="scratch-block control-block">else</div><br>
+                    <div style="margin-left: 40px;">
+                        <div class="scratch-block motion-block">change x by Boss Speed * -1</div>
+                    </div>
+                    <div class="scratch-block motion-block">if on edge, bounce</div><br>
+                    <div class="scratch-block control-block">if</div>
+                    <div class="scratch-block sensing-block">touching [YOUR CHARACTER]?</div>
+                    <div class="scratch-block control-block">then</div><br>
+                    <div style="margin-left: 40px;">
+                        <div class="scratch-block variable-block">change Lives by -1</div><br>
+                        <div class="scratch-block motion-block">play sound Meow</div><br>
+                        <div class="scratch-block motion-block">go to x: -200 y: -100</div><br>
+                        <div class="scratch-block motion-block">wait 3 seconds</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🧠</span>How the Boss "Thinks"</h4>
+                <p>The boss constantly asks: "Is the player to my right or left?" <br>
+                • If player is to the RIGHT (x position > x position), move right<br>
+                • If player is to the LEFT, move left<br>
+                • "if on edge, bounce" prevents the boss from getting stuck at screen edges</p>
+            </div>
+
+            <p>Don't forget to create the "Boss Speed" variable first!</p>
+            
+            <div class="tip">
+                <strong>EPIC BOSS BATTLE!</strong> The boss actively hunts you down and bounces off walls! You need to avoid it while collecting stars and using power-ups strategically!
+            </div>
+        </div>
+
+        <!-- Step 21 -->
+        <div class="step" data-step="21">
+            <h3><span class="step-number">21</span>Victory Celebration & Final Polish!</h3>
+            <p><strong>Let's make your game feel truly professional with amazing finishing touches!</strong></p>
+            
+            <div class="concept-box">
+                <h4><span class="icon">✨</span>What is Game Polish?</h4>
+                <p>Polish is all the little details that make games feel amazing! Like adding sparkles when you collect items, screen shakes during explosions, or victory dances when you win. It's the difference between a good game and a GREAT game!</p>
+            </div>
+
+            <div class="how-to-box">
+                <h4>🎉 How to Add Victory Effects:</h4>
+                <div class="step-by-step">
+                    <ol>
+                        <li><strong>Go to your main character sprite</strong></li>
+                        <li><strong>Find your victory condition code</strong> (where it says "YOU WIN!")</li>
+                        <li><strong>Replace it with this epic celebration:</strong></li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block control-block">if</div>
+                <div class="scratch-block sensing-block">Score = Total Stars</div>
+                <div class="scratch-block control-block">then</div><br>
+                <div style="margin-left: 40px;">
+                    <div class="scratch-block motion-block">broadcast VICTORY CELEBRATION</div><br>
+                    <div class="scratch-block control-block">repeat 10</div><br>
+                    <div style="margin-left: 40px;">
+                        <div class="scratch-block motion-block">change color effect by 25</div><br>
+                        <div class="scratch-block motion-block">change size by 10</div><br>
+                        <div class="scratch-block motion-block">wait 0.1 seconds</div><br>
+                        <div class="scratch-block motion-block">change size by -10</div><br>
+                        <div class="scratch-block motion-block">wait 0.1 seconds</div>
+                    </div>
+                    <div class="scratch-block motion-block">say "🏆 LEGENDARY HERO! You collected all the stars! 🏆" for 5 seconds</div><br>
+                    <div class="scratch-block control-block">stop all</div>
+                </div>
+            </div>
+
+            <p>Add this celebration code to make all your stars sparkle when you win:</p>
+            <div style="margin: 15px 0; background: #f0f0f0; padding: 15px; border-radius: 10px;">
+                <div class="scratch-block event-block">when I receive VICTORY CELEBRATION</div><br>
+                <div class="scratch-block motion-block">show</div><br>
+                <div class="scratch-block control-block">repeat 15</div><br>
+                <div style="margin-left: 20px;">
+                    <div class="scratch-block motion-block">turn 30 degrees</div><br>
+                    <div class="scratch-block motion-block">change color effect by 20</div><br>
+                    <div class="scratch-block motion-block">wait 0.1 seconds</div>
+                </div>
+            </div>
+            <p><strong>Add this code to EACH of your star sprites!</strong></p>
+
+            <div class="concept-box">
+                <h4><span class="icon">🎆</span>Understanding Celebration Effects</h4>
+                <p>• <strong>Color cycling</strong> makes your character flash rainbow colors<br>
+                • <strong>Size pulsing</strong> makes your character grow and shrink excitedly<br>
+                • <strong>Star spinning</strong> makes all collected stars reappear and dance<br>
+                • <strong>Broadcasting</strong> makes everything celebrate at once!</p>
+            </div>
+            
+            <div class="success" style="background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c); animation: rainbow 3s ease-in-out infinite;">
+                🌟 GAME DEVELOPMENT MASTER ACHIEVED! 🌟<br><br>
+                <strong>YOUR EPIC GAME NOW FEATURES:</strong><br><br>
+                🎮 Advanced Physics & Movement • ⭐ Collectible System<br>
+                ❤️ Lives & Health System • 🏆 Win/Lose Conditions<br>
+                👹 Intelligent AI Boss • 🌀 Magical Teleporters<br>
+                ⚡ Power-up System • 👻 Secret Hidden Platforms<br>
+                🌨️ Weather Effects • 🎉 Victory Celebrations<br><br>
+                <strong style="color: #fff200;">THIS IS A PROFESSIONAL-GRADE GAME!</strong>
+            </div>
+        </div>
+        
+        <div class="nav-buttons">
+            <button class="nav-btn" id="prevBtn">⬅️ Previous</button>
+            <button class="nav-btn" id="nextBtn">Next ➡️</button>
+        </div>
+
+        <!-- Final Step -->
+        <div class="step" data-step="22">
+            <h3><span class="step-number">22</span>🎓 Congratulations, Game Developer! 🎓</h3>
+            
+            <div style="background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #f5576c); padding: 40px; border-radius: 25px; text-align: center; margin: 40px 0; color: white; border: 6px solid #fff; box-shadow: 0 25px 50px rgba(0,0,0,0.4);">
+                <h1 style="font-size: 3em; margin-bottom: 20px; text-shadow: 3px 3px 6px rgba(0,0,0,0.7);">
+                    🌟 YOU DID IT! 🌟
+                </h1>
+                
+                <div style="font-size: 1.5em; margin: 30px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">
+                    <strong>You just created your first complete video game from scratch!</strong>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 30px 0; text-align: left; background: rgba(0,0,0,0.3); padding: 25px; border-radius: 15px;">
+                    <div>
+                        <h3>🏆 SKILLS MASTERED:</h3>
+                        <ul style="margin: 15px 0; line-height: 1.8;">
+                            <li>✅ Programming Logic</li>
+                            <li>✅ Game Physics</li>
+                            <li>✅ Variables & Memory</li>
+                            <li>✅ Sprite Communication</li>
+                            <li>✅ AI Programming</li>
+                            <li>✅ User Interface Design</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>🎮 GAME FEATURES BUILT:</h3>
+                        <ul style="margin: 15px 0; line-height: 1.8;">
+                            <li>✅ Character Movement</li>
+                            <li>✅ Collision Detection</li>
+                            <li>✅ Scoring System</li>
+                            <li>✅ Enemy AI</li>
+                            <li>✅ Power-ups</li>
+                            <li>✅ Visual Effects</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="font-size: 1.3em; margin: 30px 0; background: rgba(255,215,0,0.3); padding: 20px; border-radius: 15px;">
+                    <strong>🚀 You're now qualified to:</strong><br>
+                    Create your own original games • Teach others Scratch • Enter game development contests<br>
+                    Learn advanced programming languages • Build mobile apps
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4><span class="icon">🌍</span>Your Journey Continues!</h4>
+                <p>This is just the beginning! Now that you understand the fundamentals of programming and game design, you can:
+                <br><br><strong>🎯 Create New Games:</strong> Use these same concepts to build racing games, puzzle games, or adventure games!
+                <br><strong>📚 Learn New Languages:</strong> Try Python, JavaScript, or Unity to make even more advanced games!
+                <br><strong>👨‍🏫 Become a Teacher:</strong> Share your knowledge with friends, family, or classmates!
+                <br><strong>🏆 Join Communities:</strong> Connect with other young developers online and share your creations!</p>
+            </div>
+
+            <div style="background: #2c3e50; color: white; padding: 25px; border-radius: 15px; text-align: center; margin: 25px 0;">
+                <h3>🎨 Your Creative Playground Awaits!</h3>
+                <p style="font-size: 1.1em; margin: 15px 0;">Every great game developer started exactly where you are now. The only difference between you and professional game creators is practice and imagination!</p>
+                <div style="margin-top: 20px; font-size: 1.2em;">
+                    <strong>Dream it. Code it. Play it. Share it!</strong>
+                </div>
+            </div>
+
+            <div class="tip">
+                <strong>Final Pro Tip:</strong> Save your project, share it with friends, and most importantly - keep experimenting! Change numbers, try new sprites, add your own ideas. The best way to learn programming is by playing with code and seeing what happens!
+            </div>
+
+            <div style="text-align: center; margin-top: 40px; padding: 30px; background: linear-gradient(45deg, #ffd89b, #19547b); border-radius: 15px; color: white;">
+                <h2>🌟 Welcome to the World of Game Development! 🌟</h2>
+                <p style="font-size: 1.2em; margin-top: 15px;">You're not just a player anymore - you're a CREATOR!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
